@@ -1,0 +1,277 @@
+:root {
+    --rakonex-blue: #24419B;
+    --rakonex-blue-dark: #182d70;
+    --rakonex-yellow: #FFC810;
+    --rakonex-grey: #808281;
+}
+
+/* ==========================================================================
+ * LIGHT MODE ONLY — Workloom Visual System
+ * ========================================================================== */
+:root[data-mantine-color-scheme="light"] body {
+    background-color: var(--wl-stone-50);
+    color: var(--wl-ink-900);
+    font-family: var(--wl-font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+:root[data-mantine-color-scheme="light"] h1,
+:root[data-mantine-color-scheme="light"] h2,
+:root[data-mantine-color-scheme="light"] h3,
+:root[data-mantine-color-scheme="light"] h4,
+:root[data-mantine-color-scheme="light"] .mantine-Title-root {
+    font-family: var(--wl-font-sans);
+    letter-spacing: -0.025em;
+    color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] .wl-mono {
+    font-family: var(--wl-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cards & White Surfaces */
+:root[data-mantine-color-scheme="light"] .mantine-Card-root,
+:root[data-mantine-color-scheme="light"] .mantine-Paper-root:not(.mantine-AppShell-navbar) {
+    background-color: var(--wl-white);
+    border: 1px solid var(--wl-border);
+    box-shadow: var(--wl-shadow-sm);
+    border-radius: var(--wl-radius-card);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Menu-dropdown,
+:root[data-mantine-color-scheme="light"] .mantine-Popover-dropdown,
+:root[data-mantine-color-scheme="light"] .mantine-Modal-content,
+:root[data-mantine-color-scheme="light"] .mantine-Drawer-content {
+    background-color: var(--wl-white);
+    border: 1px solid var(--wl-border);
+    box-shadow: var(--wl-shadow-md);
+    border-radius: var(--wl-radius-card);
+}
+
+/* Inputs & Controls */
+:root[data-mantine-color-scheme="light"] .mantine-Input-input {
+    background-color: var(--wl-white);
+    border: 1px solid var(--wl-border-strong);
+    border-radius: var(--wl-radius-control);
+    color: var(--wl-ink-900);
+    font-family: var(--wl-font-sans);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Input-input::placeholder {
+    color: var(--wl-gray-300);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Input-input:focus,
+:root[data-mantine-color-scheme="light"] .mantine-Input-input:focus-within {
+    border-color: var(--wl-ink-900);
+    box-shadow: 0 0 0 3px rgba(254, 200, 16, 0.30);
+}
+
+/* Buttons — Pill-shaped Ink / Lime hierarchy */
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="filled"] {
+    background-color: var(--wl-ink-900);
+    color: var(--wl-white);
+    border-radius: var(--wl-radius-pill);
+    font-weight: 600;
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="filled"]:hover {
+    background-color: #242730;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="default"],
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="outline"] {
+    background-color: var(--wl-white);
+    border: 1px solid var(--wl-border-strong);
+    color: var(--wl-ink-900);
+    border-radius: var(--wl-radius-pill);
+    font-weight: 500;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="light"] {
+    background-color: var(--wl-stone-100);
+    color: var(--wl-ink-900);
+    border-radius: var(--wl-radius-pill);
+    font-weight: 500;
+}
+
+/* Tables */
+:root[data-mantine-color-scheme="light"] .mantine-Table-table {
+    background-color: var(--wl-white);
+    color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Table-thead {
+    background-color: var(--wl-stone-100);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Table-th {
+    color: var(--wl-gray-500);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--wl-border);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Table-td {
+    border-bottom: 1px solid var(--wl-divider);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Table-tr[data-hover]:hover {
+    background-color: var(--wl-stone-100);
+}
+
+/* Badges & Pagination */
+:root[data-mantine-color-scheme="light"] .mantine-Badge-root {
+    border-radius: var(--wl-radius-pill);
+    font-weight: 600;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Pagination-control[data-active] {
+    background-color: var(--wl-ink-900);
+    color: var(--wl-white);
+    border-color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] #nprogress .bar {
+    background: var(--wl-lime-300);
+}
+
+:root[data-mantine-color-scheme="light"] #nprogress .peg {
+    box-shadow: 0 0 10px var(--wl-lime-300), 0 0 5px var(--wl-lime-300);
+}
+
+/* Form Layout Shell */
+:root[data-mantine-color-scheme="light"] .wl-form-shell {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+:root[data-mantine-color-scheme="light"] .wl-form-shell-narrow {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+}
+
+/* Dropdowns & MultiSelect */
+:root[data-mantine-color-scheme="light"] .wl-select-chevron {
+    color: var(--wl-gray-500);
+    transition: transform 170ms ease, color 150ms ease;
+    pointer-events: none;
+}
+
+:root[data-mantine-color-scheme="light"] [data-expanded] .wl-select-chevron,
+:root[data-mantine-color-scheme="light"] [aria-expanded="true"] .wl-select-chevron {
+    transform: rotate(180deg);
+    color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Combobox-dropdown {
+    border-radius: 14px;
+    border: 1px solid var(--wl-border);
+    box-shadow: var(--wl-shadow-md);
+    padding: 6px;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Combobox-option {
+    border-radius: 8px;
+    font-size: 13.5px;
+    padding: 8px 10px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Combobox-option:hover,
+:root[data-mantine-color-scheme="light"] .mantine-Combobox-option[data-combobox-selected] {
+    background-color: var(--wl-stone-100);
+    color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Combobox-option[data-combobox-active] {
+    background-color: var(--wl-lime-soft);
+    color: var(--wl-ink-900);
+    font-weight: 600;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Pill-root {
+    background-color: var(--wl-stone-100);
+    border: 1px solid var(--wl-border);
+    color: var(--wl-ink-900);
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+/* Checkboxes */
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input {
+    border-color: var(--wl-border-strong);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input:hover:not(:disabled) {
+    border-color: var(--wl-ink-900);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input:checked {
+    background-color: var(--wl-ink-900);
+    border-color: var(--wl-ink-900);
+    transform: scale(1.04);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(254, 200, 16, 0.38);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-icon {
+    transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 140ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input:checked+.mantine-Checkbox-icon {
+    transform: scale(1);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Checkbox-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Standardised Buttons */
+:root[data-mantine-color-scheme="light"] .mantine-Button-root {
+    font-family: var(--wl-font-sans);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 140ms ease, box-shadow 150ms ease;
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Button-root:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(254, 200, 16, 0.38);
+}
+
+:root[data-mantine-color-scheme="light"] .mantine-Button-root:disabled,
+:root[data-mantine-color-scheme="light"] .mantine-Button-root[data-disabled] {
+    opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    :root[data-mantine-color-scheme="light"] .wl-select-chevron,
+    :root[data-mantine-color-scheme="light"] .mantine-Checkbox-input,
+    :root[data-mantine-color-scheme="light"] .mantine-Checkbox-icon,
+    :root[data-mantine-color-scheme="light"] .mantine-Button-root,
+    :root[data-mantine-color-scheme="light"] .mantine-Combobox-option {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* ==========================================================================
+ * DARK MODE — Preserved Unchanged
+ * ========================================================================== */
+:root[data-mantine-color-scheme="dark"] {
+    --mantine-color-dimmed: #9a9c9b;
+    --mantine-color-anchor: var(--mantine-color-blue-4);
+}

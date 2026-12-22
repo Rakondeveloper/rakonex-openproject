@@ -1,0 +1,9 @@
+.box {
+
+    @mixin light {
+        background-color: var(--wl-white);
+        border: 1px solid var(--wl-border);
+        border-radius: var(--wl-radius-card);
+        box-shadow: var(--wl-shadow-sm);
+    }
+}

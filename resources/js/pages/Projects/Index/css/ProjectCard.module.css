@@ -1,0 +1,48 @@
+.link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+}
+
+.card {
+    height: 100%;
+    transition: 0.2s ease all;
+
+    @mixin hover {
+        border: 1px solid light-dark(var(--wl-border-strong), var(--mantine-color-gray-7));
+
+        .title {
+            color: light-dark(var(--wl-gray-500), var(--mantine-color-blue-5));
+        }
+    }
+}
+
+.body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.favoriteSlot {
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+
+.footer {
+    padding-top: 12px;
+    border-top: 1px solid light-dark(var(--wl-divider), var(--mantine-color-dark-4));
+}
+
+.title {
+    color: light-dark(var(--wl-ink-900), var(--mantine-color-blue-6));
+    transition: 0.2s ease all;
+}

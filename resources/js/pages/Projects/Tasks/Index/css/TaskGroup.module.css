@@ -1,0 +1,109 @@
+.row {
+    margin-bottom: var(--mantine-spacing-sm);
+}
+
+.group {
+    align-items: center;
+    background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+    border-radius: var(--mantine-radius-md);
+    border: rem(1px) solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-6));
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--mantine-spacing-sm);
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+    transition: 0.3s ease border, 0.3s ease color;
+
+    @mixin hover {
+        color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-white));
+        border: rem(1px) solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+
+        .actions {
+            opacity: 0.5;
+        }
+
+        .dragHandle {
+            opacity: 0.6;
+        }
+    }
+}
+
+.group[data-colored] {
+    @mixin light {
+        background-color: color-mix(in srgb, var(--group-color) 12%, var(--mantine-color-white));
+        border-color: color-mix(in srgb, var(--group-color) 30%, var(--mantine-color-white));
+    }
+
+    @mixin dark {
+        background-color: color-mix(in srgb, var(--group-color) 22%, var(--mantine-color-dark-6));
+        border-color: color-mix(in srgb, var(--group-color) 35%, var(--mantine-color-dark-6));
+    }
+
+    @mixin hover {
+        @mixin light {
+            border-color: color-mix(in srgb, var(--group-color) 45%, var(--mantine-color-white));
+        }
+
+        @mixin dark {
+            border-color: color-mix(in srgb, var(--group-color) 50%, var(--mantine-color-dark-6));
+        }
+    }
+}
+
+.actions {
+    opacity: 0;
+    flex: 0 0 auto;
+    transition: 0.3s ease opacity;
+}
+
+.itemDragging {}
+
+.dragHandle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 100%;
+    color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-1));
+    opacity: 0.2;
+    transition: 0.3s ease opacity;
+}
+
+.titleGroup {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+}
+
+.addButton {
+    flex: 0 0 auto;
+}
+
+:global(.kanban-view) {
+    .row {
+        display: flex;
+        flex-direction: column;
+        max-width: rem(280px);
+        min-width: rem(280px);
+    }
+
+    .group {
+        height: rem(60px);
+        min-height: rem(60px);
+        gap: rem(8px);
+        margin-bottom: var(--mantine-spacing-xs);
+        padding: 0 rem(12px);
+        box-sizing: border-box;
+    }
+
+    .placeholder {
+        min-height: 10px;
+    }
+}

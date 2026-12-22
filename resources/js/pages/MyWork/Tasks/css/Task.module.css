@@ -1,0 +1,79 @@
+.user {
+    background-color: light-dark(var(--wl-stone-100), var(--mantine-color-dark-6));
+    border-radius: var(--mantine-radius-xl);
+    border: rem(1px) solid light-dark(var(--wl-border), var(--mantine-color-dark-6));
+    color: light-dark(var(--wl-ink-900), var(--mantine-color-white));
+    transition: 0.2s ease border, 0.2s ease color;
+
+    @mixin hover {
+        border: rem(1px) solid light-dark(var(--wl-border-strong), var(--mantine-color-dark-4));
+    }
+
+    &>span {
+        cursor: pointer;
+    }
+}
+
+.task {
+    display: grid;
+    grid-template-columns: 112px 124px minmax(220px, 1fr) minmax(120px, auto);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-bottom: 1px solid light-dark(var(--wl-divider), var(--mantine-color-dark-5));
+    transition: 0.16s ease background-color;
+
+    @mixin hover {
+        background-color: light-dark(var(--wl-stone-100), var(--mantine-color-dark-6));
+    }
+}
+
+@media (max-width: 768px) {
+    .task {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+}
+
+.statusCell {
+    display: flex;
+    align-items: center;
+}
+
+.userCell {
+    display: flex;
+    align-items: center;
+}
+
+.titleCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.labelsCell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .labelsCell {
+        justify-content: flex-start;
+    }
+}
+
+.name {
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.completed {
+    opacity: 0.45;
+}

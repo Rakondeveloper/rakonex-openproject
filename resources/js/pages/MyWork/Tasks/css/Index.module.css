@@ -1,0 +1,7 @@
+.accordionControl {
+    background-color: light-dark(var(--wl-white), var(--mantine-color-dark-6));
+    border-radius: light-dark(var(--wl-radius-card), var(--mantine-radius-md)) !important;
+    border: rem(1px) solid light-dark(var(--wl-border), var(--mantine-color-dark-6)) !important;
+    box-shadow: light-dark(var(--wl-shadow-sm), none);
+    transition: 0.2s ease border;
+}

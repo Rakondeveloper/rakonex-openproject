@@ -1,0 +1,12 @@
+.card {
+    transition: 0.2s ease all;
+    background-color: light-dark(var(--wl-white), var(--mantine-color-body)) !important;
+    border: 1px solid light-dark(var(--wl-border), transparent);
+    border-radius: light-dark(var(--wl-radius-card), var(--mantine-radius-md));
+    box-shadow: light-dark(var(--wl-shadow-sm), none);
+
+    @mixin hover {
+        border: 1px solid light-dark(var(--wl-border-strong), var(--mantine-color-gray-7));
+        box-shadow: light-dark(var(--wl-shadow-md), none);
+    }
+}

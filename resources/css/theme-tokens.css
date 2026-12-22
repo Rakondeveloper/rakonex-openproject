@@ -1,0 +1,49 @@
+/*
+ * Workloom Light Mode Design System
+ * Scoped strictly to Light Mode (:root[data-mantine-color-scheme="light"]).
+ * Existing Dark Mode (:root[data-mantine-color-scheme="dark"]) remains unchanged.
+ */
+
+:root[data-mantine-color-scheme="light"] {
+  color-scheme: light;
+
+  /* Exact Workloom Reference Palette */
+  --wl-ink-900: #15171C;
+  --wl-lime-300: #FEC810;
+  --wl-lime-soft: #EEF8C8;
+  --wl-warm-500: #F2794B;
+  --wl-warm-soft: #FDECE6;
+  --wl-stone-50: #ECEEEA;
+  --wl-stone-100: #F4F5F2;
+  --wl-gray-500: #676B72;
+  --wl-gray-300: #9EA2A8;
+  --wl-white: #FFFFFF;
+
+  /* Derived Surface & Border Tokens (estimated from reference) */
+  --wl-border: rgba(21, 23, 28, 0.08);
+  --wl-border-strong: rgba(21, 23, 28, 0.14);
+  --wl-divider: rgba(21, 23, 28, 0.06);
+  --wl-shadow-sm: 0 1px 3px rgba(21, 23, 28, 0.04);
+  --wl-shadow-md: 0 10px 28px rgba(21, 23, 28, 0.06);
+
+  /* Typography */
+  --wl-font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --wl-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Layout */
+  --wl-radius-card: 20px;
+  --wl-radius-task: 12px;
+  --wl-radius-control: 10px;
+  --wl-radius-pill: 999px;
+  --wl-sidebar-width: 72px;
+
+  /* Mantine Light Mode Token Mapping */
+  --mantine-font-family: var(--wl-font-sans);
+  --mantine-font-family-headings: var(--wl-font-sans);
+  --mantine-font-family-monospace: var(--wl-font-mono);
+  --mantine-color-body: var(--wl-stone-50);
+  --mantine-color-text: var(--wl-ink-900);
+  --mantine-color-dimmed: var(--wl-gray-500);
+  --mantine-color-anchor: var(--wl-ink-900);
+  --mantine-color-gray-filled: var(--wl-stone-100) !important;
+}

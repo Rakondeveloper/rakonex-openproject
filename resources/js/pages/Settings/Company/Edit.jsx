@@ -1,0 +1,350 @@
+import ActionButton from '@/components/ActionButton';
+import useForm from '@/hooks/useForm';
+import ContainerBox from '@/layouts/ContainerBox';
+import Layout from '@/layouts/MainLayout';
+import { usePage } from '@inertiajs/react';
+import {
+  Box,
+  Fieldset,
+  FileInput,
+  Grid,
+  Group,
+  Image,
+  NumberInput,
+  Select,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
+
+const CompanyEdit = () => {
+  const {
+    item,
+    dropdowns: { countries, currencies },
+  } = usePage().props;
+
+  const [form, submit, updateValue] = useForm('post', route('settings.company.update'), {
+    _method: 'put',
+    logo: null,
+    name: item.name || '',
+    address: item.address || '',
+    building_number: item.building_number || '',
+    street_name: item.street_name || '',
+    zone_number: item.zone_number || '',
+    area: item.area || '',
+    postal_code: item.postal_code || '',
+    city: item.city || '',
+    country_id: item.country_id || '',
+    currency_id: item.currency_id || '',
+    email: item.email || '',
+    phone: item.phone || '',
+    web: item.web || '',
+    iban: item.iban || '',
+    swift: item.swift || '',
+    business_id: item.business_id || '',
+    tax_id: item.tax_id || '',
+    vat: item.vat || '',
+    tax: item.tax / 100 || 0,
+  });
+
+  return (
+    <Box className='wl-form-shell'>
+      <Grid
+        justify='space-between'
+        align='flex-end'
+        gap='xl'
+        mb={35}
+      >
+        <Grid.Col span='auto'>
+          <Title order={1}>My company</Title>
+        </Grid.Col>
+        <Grid.Col span='content'></Grid.Col>
+      </Grid>
+
+      <ContainerBox>
+        <form onSubmit={e => submit(e, { forceFormData: true })}>
+          <Grid
+            justify='flex-start'
+            align='center'
+            gap='lg'
+          >
+            <Grid.Col span='content'>
+              {item.logo || form.data.logo ? (
+                <Image
+                  src={form.data.logo === null ? item.logo : URL.createObjectURL(form.data.logo)}
+                  w={240}
+                  h={64}
+                />
+              ) : (
+                <Box
+                  w={240}
+                  h={64}
+                  bg='#25262b'
+                  align='center'
+                  pt='lg'
+                  opacity={0.6}
+                >
+                  Company logo
+                </Box>
+              )}
+            </Grid.Col>
+            <Grid.Col span='auto'>
+              <FileInput
+                label='Logo'
+                placeholder='Choose image'
+                accept='image/png,image/jpeg'
+                onChange={image => updateValue('logo', image)}
+                clearable
+                error={form.errors.logo}
+                disabled={!can('edit owner company')}
+              />
+              <Text
+                size='xs'
+                c='dimmed'
+                mt='sm'
+              >
+                240px &times; 64px (aspect 15:4)
+              </Text>
+            </Grid.Col>
+          </Grid>
+
+          <TextInput
+            label='Name'
+            placeholder='Company name'
+            required
+            mt='md'
+            value={form.data.name}
+            onChange={e => updateValue('name', e.target.value)}
+            error={form.errors.name}
+            disabled={!can('edit owner company')}
+          />
+
+          <Fieldset
+            legend='Location'
+            mt='xl'
+          >
+            <Group grow>
+              <TextInput
+                label='Building number'
+                placeholder='e.g. 12'
+                value={form.data.building_number}
+                onChange={e => updateValue('building_number', e.target.value)}
+                error={form.errors.building_number}
+                disabled={!can('edit owner company')}
+              />
+
+              <TextInput
+                label='Zone number'
+                placeholder='e.g. 38'
+                value={form.data.zone_number}
+                onChange={e => updateValue('zone_number', e.target.value)}
+                error={form.errors.zone_number}
+                disabled={!can('edit owner company')}
+              />
+            </Group>
+
+            <Group grow mt='md'>
+              <TextInput
+                label='Street name'
+                placeholder='Street name'
+                value={form.data.street_name}
+                onChange={e => updateValue('street_name', e.target.value)}
+                error={form.errors.street_name}
+                disabled={!can('edit owner company')}
+              />
+
+              <TextInput
+                label='Area'
+                placeholder='e.g. Al Sadd, West Bay'
+                value={form.data.area}
+                onChange={e => updateValue('area', e.target.value)}
+                error={form.errors.area}
+                disabled={!can('edit owner company')}
+              />
+            </Group>
+
+            <TextInput
+              label='Address'
+              placeholder='Additional address details'
+              mt='md'
+              value={form.data.address}
+              onChange={e => updateValue('address', e.target.value)}
+              error={form.errors.address}
+              disabled={!can('edit owner company')}
+            />
+
+            <Group grow>
+              <TextInput
+                label='P.O. Box'
+                placeholder='P.O. Box'
+                mt='md'
+                value={form.data.postal_code}
+                onChange={e => updateValue('postal_code', e.target.value)}
+                error={form.errors.postal_code}
+                disabled={!can('edit owner company')}
+              />
+
+              <TextInput
+                label='City'
+                placeholder='Doha'
+                mt='md'
+                value={form.data.city}
+                onChange={e => updateValue('city', e.target.value)}
+                error={form.errors.city}
+                disabled={!can('edit owner company')}
+              />
+            </Group>
+
+            <Select
+              label='Country'
+              placeholder='Select country'
+              mt='md'
+              searchable={true}
+              value={form.data.country_id?.toString()}
+              onChange={value => updateValue('country_id', value)}
+              data={countries}
+              error={form.errors.country_id}
+              disabled={!can('edit owner company')}
+            />
+          </Fieldset>
+
+          <Fieldset
+            legend='Details'
+            mt='xl'
+          >
+            <TextInput
+              label='Business ID'
+              placeholder='Business ID'
+              value={form.data.business_id}
+              onChange={e => updateValue('business_id', e.target.value)}
+              error={form.errors.business_id}
+              disabled={!can('edit owner company')}
+            />
+
+            <TextInput
+              label='Tax ID'
+              placeholder='Tax ID'
+              mt='md'
+              value={form.data.tax_id}
+              onChange={e => updateValue('tax_id', e.target.value)}
+              error={form.errors.tax_id}
+              disabled={!can('edit owner company')}
+            />
+
+            <TextInput
+              label='VAT'
+              placeholder='VAT'
+              mt='md'
+              value={form.data.vat}
+              onChange={e => updateValue('vat', e.target.value)}
+              error={form.errors.vat}
+              disabled={!can('edit owner company')}
+            />
+          </Fieldset>
+
+          <Fieldset
+            legend='Finance'
+            mt='xl'
+          >
+            <TextInput
+              label='IBAN'
+              placeholder='IBAN'
+              value={form.data.iban}
+              onChange={e => updateValue('iban', e.target.value)}
+              error={form.errors.iban}
+              disabled={!can('edit owner company')}
+            />
+
+            <TextInput
+              label='SWIFT'
+              placeholder='SWIFT'
+              mt='md'
+              value={form.data.swift}
+              onChange={e => updateValue('swift', e.target.value)}
+              error={form.errors.swift}
+              disabled={!can('edit owner company')}
+            />
+
+            <Group grow>
+              <Select
+                label='Default currency'
+                placeholder='Select currency'
+                required
+                mt='md'
+                searchable={true}
+                value={form.data.currency_id?.toString()}
+                onChange={value => updateValue('currency_id', value)}
+                data={currencies}
+                error={form.errors.currency_id}
+                disabled={!can('edit owner company')}
+              />
+
+              <NumberInput
+                label='Tax'
+                required
+                allowNegative={false}
+                clampBehavior='strict'
+                decimalScale={2}
+                fixedDecimalScale={true}
+                suffix='%'
+                mt='md'
+                value={form.data.tax}
+                onChange={value => updateValue('tax', value)}
+                error={form.errors.tax}
+                disabled={!can('edit owner company')}
+              />
+            </Group>
+          </Fieldset>
+
+          <Fieldset
+            legend='Contact'
+            mt='xl'
+          >
+            <Group grow>
+              <TextInput
+                label='Email'
+                placeholder='Email'
+                value={form.data.email}
+                onChange={e => updateValue('email', e.target.value)}
+                error={form.errors.email}
+                disabled={!can('edit owner company')}
+              />
+
+              <TextInput
+                label='Phone'
+                placeholder='+974 XXXX XXXX'
+                value={form.data.phone}
+                onChange={e => updateValue('phone', e.target.value)}
+                error={form.errors.phone}
+                disabled={!can('edit owner company')}
+              />
+            </Group>
+
+            <TextInput
+              label='Web'
+              placeholder='Web'
+              mt='md'
+              value={form.data.web}
+              onChange={e => updateValue('web', e.target.value)}
+              error={form.errors.web}
+              disabled={!can('edit owner company')}
+            />
+          </Fieldset>
+
+          <Group
+            justify='flex-end'
+            mt='xl'
+          >
+            {can('edit owner company') && (
+              <ActionButton loading={form.processing}>Save</ActionButton>
+            )}
+          </Group>
+        </form>
+      </ContainerBox>
+    </Box>
+  );
+};
+
+CompanyEdit.layout = page => <Layout title='Edit user'>{page}</Layout>;
+
+export default CompanyEdit;
